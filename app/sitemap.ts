@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contacto",
     "/agendar",
     "/valoracion",
+    "/redes",
     "/aviso-de-privacidad",
     "/terminos",
   ];

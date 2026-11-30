@@ -8,6 +8,7 @@ type Props = {
   clinic?: string;
   service?: string;
   office?: string;
+  bare?: boolean;
 };
 
 function AgendaFrame({ clinic = "vitadentis", service, office }: Props) {
@@ -27,9 +28,21 @@ function AgendaFrame({ clinic = "vitadentis", service, office }: Props) {
       const height = Number(data.height);
       if (!Number.isFinite(height) || height < 320 || height > 5000) return;
       frame.style.height = `${Math.ceil(height)}px`;
+      frame.style.minHeight = "0px";
+    };
+    const ping = () => {
+      frameRef.current?.contentWindow?.postMessage({ type: "biomex:measure" }, "*");
     };
     window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
+    const frame = frameRef.current;
+    frame?.addEventListener("load", ping);
+    const observer = new ResizeObserver(ping);
+    if (frame) observer.observe(frame);
+    return () => {
+      window.removeEventListener("message", onMessage);
+      frame?.removeEventListener("load", ping);
+      observer.disconnect();
+    };
   }, []);
 
   return (
@@ -42,9 +55,9 @@ function AgendaFrame({ clinic = "vitadentis", service, office }: Props) {
   );
 }
 
-export function BiomexShortcode(props: Props) {
+export function BiomexShortcode({ bare = false, ...props }: Props) {
   return (
-    <div className="overflow-hidden rounded-[28px] bg-white shadow-[0_24px_70px_rgba(18,32,61,0.12)]">
+    <div className={bare ? "bg-white" : "overflow-hidden rounded-[28px] bg-white shadow-[0_24px_70px_rgba(18,32,61,0.12)]"}>
       <Suspense
         fallback={<p className="min-h-[640px] p-8 text-ink">Cargando la agenda…</p>}
       >

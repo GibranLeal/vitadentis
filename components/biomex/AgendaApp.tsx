@@ -101,9 +101,17 @@ export function AgendaApp({ clinicSlug }: { clinicSlug: string }) {
       );
     };
     send();
+    const onMeasure = (event: MessageEvent) => {
+      const data = event.data as { type?: string } | null;
+      if (data?.type === "biomex:measure") send();
+    };
     const observer = new ResizeObserver(send);
     observer.observe(node);
-    return () => observer.disconnect();
+    window.addEventListener("message", onMeasure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("message", onMeasure);
+    };
   }, [step, slots.length, error, slotsLoading, slotsError, confirmation]);
 
   useEffect(() => {

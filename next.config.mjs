@@ -26,6 +26,19 @@ const nextConfig = {
           },
         ],
       },
+      {
+        source: "/vitadentis.vcf",
+        headers: [
+          {
+            key: "Content-Type",
+            value: "text/vcard; charset=utf-8",
+          },
+          {
+            key: "Content-Disposition",
+            value: 'inline; filename="VitaDentis.vcf"',
+          },
+        ],
+      },
     ];
   },
 };

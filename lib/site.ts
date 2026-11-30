@@ -97,7 +97,7 @@ export const nav = [
 export const social = {
   instagram: "https://www.instagram.com/vitadentis.mx/",
   instagramHandle: "@vitadentis.mx",
-  facebook: "https://www.facebook.com/vitadentis.mx",
+  facebook: "https://www.facebook.com/vitadentis.mx/",
   facebookName: "Vita Dentis",
 };
 

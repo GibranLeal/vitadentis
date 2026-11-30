@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;VitaDentis;;;
+FN:VitaDentis
+ORG:VitaDentis
+TITLE:Consultorio dental
+TEL;TYPE=WORK,VOICE:+527293794102
+URL:https://vitadentis.mx
+ADR;TYPE=WORK:;;Av. Manuel J. Clouthier 208;Metepec;Estado de México;;México
+NOTE:También en Calle Hidalgo 17\, San Bartolomé Tlaltelulco\, Metepec. WhatsApp 729 379 4102
+END:VCARD
